@@ -1,4 +1,4 @@
-import { coordinates,escapeHtml as e,formatSchedule,phoneLink,readableName,serviceLabel,sourceInfo,statusName,normalize,doctorSVUrl } from './model.js?v=rollout-20261125c';
+import { coordinates,escapeHtml as e,formatSchedule,phoneLink,readableName,serviceLabel,sourceInfo,statusName,normalize,doctorSVUrl } from './model.js?v=territorial-20261208';
 
 export function icon(name, className='') {
   return `<svg class="icon ${className}" aria-hidden="true"><use href="assets/icons.svg#${name}"></use></svg>`;
@@ -18,7 +18,7 @@ export function branchCard(branch,index) {
     <div class="branch-top"><span class="chain-name">${e(readableName(branch.cadena))}</span><span class="status status-${status}">${e(statusName(branch.estatus))}</span></div>
     ${branch.nota_estado?`<details class="location-source"><summary>Ver observación de estado</summary><p>${e(branch.nota_estado)}</p></details>`:''}
     <h3 id="branch-title-${index}">${e(readableName(branch.nombre))}</h3>
-    <div class="branch-identification"><span class="branch-code">${e(branch.codigo||'Sin código')}</span><span>${e(branch.distrito||'Sin distrito')}</span></div>
+    <div class="branch-identification"><span class="branch-code">${e(branch.codigo||'Sin código')}</span><span>${e(branch.distrito||(branch.distritoPendiente?'Distrito pendiente de verificar':'Sin distrito'))}</span></div>
     <div class="branch-information">
       ${detail('Dirección','map-pin',e(branch.direccion||'Sin dato'))}
       ${detail('Teléfono','phone',phone?`<a class="phone-link" href="${phone}">${e(String(branch.telefono))}</a>`:e(branch.telefono||'Sin dato'))}
