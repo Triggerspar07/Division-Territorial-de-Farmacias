@@ -1,6 +1,6 @@
-import { TERRITORIES,BRANCHES } from './data.js?v=rollout-20261125c';
-import { selectBranches,searchIndex,searchEntries,normalize,readableName,escapeHtml as e,coordinates,statusName,branchTerritory } from './model.js?v=rollout-20261125c';
-import { branchCard,icon,selectedBranchActions } from './cards.js?v=rollout-20261125c';
+import { TERRITORIES,BRANCHES } from './data.js?v=territorial-20261208';
+import { selectBranches,searchIndex,searchEntries,normalize,readableName,escapeHtml as e,coordinates,statusName,branchTerritory } from './model.js?v=territorial-20261208';
+import { branchCard,icon,selectedBranchActions } from './cards.js?v=territorial-20261208';
 import { createBranchMap } from './map.js?v=rollout-20261125c';
 
 const $=id=>document.getElementById(id);
@@ -92,7 +92,7 @@ function renderTerritoryContext(){
 }
 
 function scopeFilters(){
-  return {department:state.department,district:state.district,districts:state.municipality?currentMunicipality()?.distritos||[]:undefined};
+  return {department:state.department,district:state.district,municipality:state.municipality,districts:state.municipality?currentMunicipality()?.distritos||[]:undefined};
 }
 
 function renderFilters(){
@@ -148,7 +148,9 @@ function selectBranch(id,{showCard=false,scrollMap=true,event}={}){
   const branch=BRANCHES[id];if(!branch)return;
   if(!results.includes(branch)){
     const dept=departments.find(d=>normalize(d.nombre)===normalize(branch.departamento));
-    const mun=dept?.municipios.find(m=>m.distritos.some(d=>normalize(d)===normalize(branch.distrito)));
+    const mun=dept?.municipios.find(m=>branch.distritoPendiente && !branch.distrito
+      ? normalize(m.nombre)===normalize(branch.municipio)
+      : m.distritos.some(d=>normalize(d)===normalize(branch.distrito)));
     setTerritory({department:dept?.nombre||'',municipality:mun?.nombre||'',district:mun?.distritos.find(d=>normalize(d)===normalize(branch.distrito))||''},event);
     // A record without a valid territorial match remains findable in the national view.
     if(!results.includes(branch)) setTerritory({},event);
@@ -182,7 +184,9 @@ function chooseSearch(entry,event){
   if(entry.kind==='branch') {
     const branch=entry.branch;
     const department=departments.find(d=>normalize(d.nombre)===normalize(branch.departamento));
-    const municipality=department?.municipios.find(m=>m.distritos.some(d=>normalize(d)===normalize(branch.distrito)));
+    const municipality=department?.municipios.find(m=>branch.distritoPendiente && !branch.distrito
+      ? normalize(m.nombre)===normalize(branch.municipio)
+      : m.distritos.some(d=>normalize(d)===normalize(branch.distrito)));
     setTerritory({department:department?.nombre||'',municipality:municipality?.nombre||'',district:municipality?.distritos.find(d=>normalize(d)===normalize(branch.distrito))||''},event);
     selectBranch(entry.branchIndex,{showCard:true,scrollMap:false,event});
   } else setTerritory({department:entry.department,municipality:entry.municipality,district:entry.district},event);
