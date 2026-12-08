@@ -16,7 +16,9 @@ export function selectBranches(rows, filters = {}) {
   return rows.filter(row =>
     (!filters.department || same(row.departamento, filters.department)) &&
     (!filters.district || same(row.distrito, filters.district)) &&
-    (!filters.districts || filters.districts.some(d=>same(d,row.distrito))) &&
+    (!filters.districts || (row.distritoPendiente && !row.distrito
+      ? Boolean(filters.municipality) && same(filters.municipality,row.municipio)
+      : filters.districts.some(d=>same(d,row.distrito)))) &&
     (!filters.chain || same(row.cadena, filters.chain)) &&
     (!filters.status || same(row.estatus, filters.status)) &&
     (!filters.service || serviceLabel(row[filters.service]) === 'Sí')
@@ -99,10 +101,13 @@ export function phoneLink(value) {
 // District names may repeat across departments; resolve within the recorded department.
 export function branchTerritory(territories,branch){
   const department=territories.flatMap(zone=>zone.departamentos).find(dept=>normalize(dept.nombre)===normalize(branch.departamento));
-  const municipality=department?.municipios.find(mun=>mun.distritos.some(district=>normalize(district)===normalize(branch.distrito)));
+  const districtPending=branch.distritoPendiente && !branch.distrito;
+  const municipality=department?.municipios.find(mun=>districtPending
+    ? normalize(mun.nombre)===normalize(branch.municipio)
+    : mun.distritos.some(district=>normalize(district)===normalize(branch.distrito)));
   return {
     department:department?.nombre||branch.departamento||'Sin dato',
     municipality:municipality?.nombre||branch.municipio||'Sin dato',
-    district:municipality?.distritos.find(district=>normalize(district)===normalize(branch.distrito))||branch.distrito||'Sin dato'
+    district:districtPending?'Distrito pendiente de verificar':(municipality?.distritos.find(district=>normalize(district)===normalize(branch.distrito))||branch.distrito||'Sin dato')
   };
 }

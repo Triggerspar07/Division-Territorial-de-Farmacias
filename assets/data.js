@@ -4030,9 +4030,9 @@ export const BRANCHES = [
     "cadena": "FARMACIAS ECONÓMICAS",
     "nombre": "FARMACIAS ECONOMICAS PLAZA MERLIOT",
     "direccion": "Centro comercial Plaza Merliot local 207, nivel 200 Ciudad Merliot, Santa Tecla La Libertad",
-    "municipio": "LA LIBERTAD COSTA",
+    "municipio": "LA LIBERTAD SUR",
     "departamento": "LA LIBERTAD",
-    "distrito": "CHILTIUPÁN",
+    "distrito": "SANTA TECLA",
     "estatus": "ACTIVO",
     "telefono": "2530-2530",
     "abierto24": false,
@@ -5686,9 +5686,10 @@ export const BRANCHES = [
     "cadena": "FARMACIAS ECONÓMICAS",
     "nombre": "FARMACIAS ECONOMICAS ENCUENTRO - SONSONATE",
     "direccion": "Centro Comercial El Encuentro Sonsonate Local 23, Intersección de By-Pass de Sonsonate a Acajutla y calle a Nahulingo, Barrio El Ángel",
-    "municipio": "SONSONATE OESTE",
+    "municipio": "SONSONATE CENTRO",
     "departamento": "SONSONATE",
-    "distrito": "ACAJUTLA",
+    "distrito": null,
+    "distritoPendiente": true,
     "estatus": "ACTIVO",
     "telefono": "2530-2530",
     "abierto24": false,
@@ -5703,7 +5704,7 @@ export const BRANCHES = [
     "fuente": "roll_out",
     "codigo": "E10F3612",
     "fecha_fuente": "2026-11-25",
-    "nota_ubicacion": "La dirección suministrada identifica una única localidad administrativa, contrastada con Decreto762. Se valida la correspondencia administrativa de esa dirección; no se afirma haber confirmado externamente la puerta."
+    "nota_ubicacion": "El municipio Sonsonate Centro está confirmado. El distrito está pendiente de verificación: el Roll Out no lo indica."
   },
   {
     "cadena": "FARMACIAS ECONÓMICAS",
@@ -8354,9 +8355,10 @@ export const BRANCHES = [
     "cadena": "FARMACIAS UNO",
     "nombre": "FARMACIAS UNO EL ENCUENTRO SONSONATE",
     "direccion": "Centro comercial El Encuentro Sonsonate, Local 26, sobre intersección de By-Pass de Sonsonate a Acajutla y calle a Nahulingo, Barrio El Ángel",
-    "municipio": "SONSONATE OESTE",
+    "municipio": "SONSONATE CENTRO",
     "departamento": "SONSONATE",
-    "distrito": "ACAJUTLA",
+    "distrito": null,
+    "distritoPendiente": true,
     "estatus": "ACTIVO",
     "telefono": "71635015",
     "abierto24": false,
@@ -8371,7 +8373,7 @@ export const BRANCHES = [
     "fuente": "roll_out",
     "codigo": "E10F1115",
     "fecha_fuente": "2026-11-25",
-    "nota_ubicacion": "La dirección suministrada identifica una única localidad administrativa, contrastada con Decreto762. Se valida la correspondencia administrativa de esa dirección; no se afirma haber confirmado externamente la puerta."
+    "nota_ubicacion": "El municipio Sonsonate Centro está confirmado. El distrito está pendiente de verificación: el Roll Out no lo indica."
   },
   {
     "cadena": "FARMACIAS UNO",
